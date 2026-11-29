@@ -1,0 +1,12 @@
+{
+  "name": "campuscrave-canteen",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smart college canteen ordering site with local admin authentication",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

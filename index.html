@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#ff693d" />
+    <title>CampusCrave — Smart Canteen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body>
+    <section class="login-screen" id="loginScreen" aria-labelledby="loginTitle">
+      <div class="login-art" aria-hidden="true">
+        <div class="login-circle circle-one"></div><div class="login-circle circle-two"></div>
+        <span class="login-spark spark-one">✦</span><span class="login-spark spark-two">✳</span>
+        <div class="login-bowl">🍜</div>
+        <div class="login-note"><span>⚡</span><div><b>Skip the queue</b><small>Your campus food, on time.</small></div></div>
+      </div>
+      <div class="login-panel">
+        <a href="#" class="brand" aria-label="CampusCrave home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>campus<span>crave</span></span>
+        </a>
+        <div class="login-copy">
+          <p class="eyebrow">SMART COLLEGE CANTEEN</p>
+          <h1 id="loginTitle">Your next meal<br /><em>starts here.</em></h1>
+          <p>Sign in with your college email to order ahead and collect without waiting in line.</p>
+        </div>
+        <form id="loginForm" class="login-form" novalidate>
+          <div class="login-roles" role="group" aria-label="Choose account type">
+            <button type="button" class="login-role active" data-role="student" aria-pressed="true">Student</button>
+            <button type="button" class="login-role" data-role="staff" aria-pressed="false">Staff</button>
+            <button type="button" class="login-role" data-role="admin" aria-pressed="false">Admin</button>
+          </div>
+          <div class="student-name-field" id="studentNameField" hidden>
+            <label for="studentName">Full name</label>
+            <div class="email-input"><span>♙</span><input id="studentName" type="text" placeholder="Your name" autocomplete="name" maxlength="60" /></div>
+          </div>
+          <label for="collegeEmail" id="loginIdentityLabel">College email address</label>
+          <div class="email-input"><span id="loginIdentityIcon">✉</span><input id="collegeEmail" type="email" placeholder="you@college.edu" autocomplete="username" required /></div>
+          <label for="collegePassword" class="password-label" id="passwordLabel">Password</label>
+          <div class="email-input password-input" id="passwordInputWrap"><span>◉</span><input id="collegePassword" type="password" placeholder="Enter your password" autocomplete="current-password" required /><button id="togglePassword" type="button" aria-label="Show password">Show</button></div>
+          <label for="confirmStudentPassword" class="confirm-password-label" id="confirmStudentPasswordLabel" hidden>Confirm password</label>
+          <div class="email-input password-input confirm-password-wrap" id="confirmStudentPasswordWrap" hidden><span>◉</span><input id="confirmStudentPassword" type="password" placeholder="Enter your password again" autocomplete="new-password" /></div>
+          <p class="form-error" id="loginError" role="alert"></p>
+          <button class="login-button" id="loginSubmit" type="submit">Sign in as student <span>→</span></button>
+          <div class="student-auth-links" id="studentAuthLinks">
+            <button type="button" id="createStudentAccount">Create an account</button>
+            <button type="button" id="forgotStudentPassword">Forgot password?</button>
+          </div>
+          <div class="forgot-password-help" id="forgotPasswordHelp" hidden>
+            <p>For a secure reset, contact your canteen administrator. They can set a temporary password from the Admin dashboard’s Student accounts section.</p>
+            <button type="button" id="backToStudentSignIn">Back to sign in</button>
+          </div>
+        </form>
+        <p class="login-privacy" id="loginPrivacy">🔒 Use your college email to access your student orders.</p>
+      </div>
+    </section>
+    <div class="app-shell">
+      <header class="site-header">
+        <a href="#top" class="brand" aria-label="CampusCrave home">
+          <span class="brand-mark"><span></span><span></span><span></span></span>
+          <span>campus<span>crave</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Primary navigation">
+          <a href="#menu">Menu</a>
+          <a href="#offers">Offers</a>
+          <a href="#orders" id="myOrdersLink">My orders <span class="my-orders-count" id="myOrdersCount" hidden>0</span></a>
+        </nav>
+        <div class="header-actions">
+          <button class="admin-toggle" id="adminToggle" type="button" aria-pressed="false">Admin sign in</button>
+          <button class="location-chip" id="locationButton" type="button"><span>⌖</span> North Block <b>⌄</b></button>
+          <button class="profile-button" id="profileButton" type="button" aria-label="Open profile"><span id="headerInitials">AS</span><img id="headerProfileImage" alt="Your profile photo" hidden /></button>
+        </div>
+      </header>
+
+      <main id="top">
+        <section class="hero-section">
+          <div class="hero-copy">
+            <p class="eyebrow">FRESH FROM THE CAMPUS KITCHEN</p>
+            <h1>Good food,<br /><em>no waiting.</em></h1>
+            <p class="hero-text">Skip the queue and pick up your favourites exactly when you want them. Made for campus days that move fast.</p>
+            <div class="hero-actions">
+              <a href="#menu" class="primary-button">Explore today's menu <span>→</span></a>
+              <button class="text-button" id="howItWorks" type="button"><span class="play-icon">▶</span> How it works</button>
+            </div>
+            <div class="social-proof"><div class="avatar-stack"><span>🧑🏽</span><span>👩🏻</span><span>🧑🏾</span></div><p>Loved by <b>2,000+ students</b><br />across the campus</p></div>
+          </div>
+          <div class="hero-art" aria-label="Food illustration">
+            <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+            <div class="leaf leaf-a">✦</div><div class="leaf leaf-b">✳</div>
+            <div class="food-card"><span class="food-emoji">🍜</span><span class="mini-tag">Chef's pick</span></div>
+            <div class="float-note note-one"><span>♨</span><div><b>Made fresh</b><small>for your pickup</small></div></div>
+            <div class="float-note note-two"><span>⚡</span><div><b>Ready in 12 min</b><small>average wait time</small></div></div>
+          </div>
+        </section>
+
+        <section class="quick-stats" aria-label="Canteen status">
+          <div><span class="stat-icon coral">◷</span><p><b>Open now</b><small>Closes at 8:30 PM</small></p></div>
+          <div><span class="stat-icon gold">⚡</span><p><b>12 min avg.</b><small>Prep time today</small></p></div>
+          <div><span class="stat-icon mint">★</span><p><b>4.8 / 5</b><small>From 1,200+ reviews</small></p></div>
+          <div class="pickup-status"><span class="live-dot"></span><p><b>Pickup slots available</b><small>Next slot: 12:25 PM</small></p></div>
+        </section>
+
+        <section class="section-heading" id="offers"><div><p class="eyebrow">PICK YOUR MOOD</p><h2>What are you craving?</h2></div><button class="view-all" type="button" id="viewAllCategories">View all <span>→</span></button></section>
+        <section class="categories" aria-label="Food categories">
+          <button class="category-card active" data-category="all" type="button"><span class="category-emoji">✨</span><b>All items</b><small>25 dishes</small></button>
+          <button class="category-card" data-category="breakfast" type="button"><span class="category-emoji">🥞</span><b>Breakfast</b><small>6 dishes</small></button>
+          <button class="category-card" data-category="meals" type="button"><span class="category-emoji">🍱</span><b>Meals</b><small>8 dishes</small></button>
+          <button class="category-card" data-category="snacks" type="button"><span class="category-emoji">🥪</span><b>Snacks</b><small>7 dishes</small></button>
+          <button class="category-card" data-category="drinks" type="button"><span class="category-emoji">🧋</span><b>Drinks</b><small>4 dishes</small></button>
+        </section>
+
+        <section class="menu-layout" id="menu">
+          <div class="menu-content">
+            <div class="menu-toolbar"><div><p class="eyebrow">TODAY'S PICKS</p><h2>Made for your midday break</h2></div><label class="search-box"><span>⌕</span><input id="menuSearch" type="search" placeholder="Search food..." /></label></div>
+            <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+          </div>
+
+          <aside class="cart-panel" aria-label="Your order">
+            <div class="cart-heading"><div><p class="eyebrow">YOUR ORDER</p><h3>Hungry already?</h3></div><span class="cart-count" id="cartCount">0</span></div>
+            <div class="cart-items" id="cartItems"><div class="empty-cart"><span>🛍️</span><b>Your tray is empty</b><p>Add something delicious from the menu.</p></div></div>
+            <div class="cart-bottom">
+              <div class="coupon-row"><span>◈</span><input id="couponInput" placeholder="Have a coupon?" /><button id="applyCoupon" type="button">Apply</button></div>
+              <div class="price-row"><span>Subtotal</span><b id="subtotal">₹0</b></div>
+              <div class="price-row discount" id="discountRow" hidden><span>Campus discount</span><b id="discount">−₹0</b></div>
+              <div class="price-row total"><span>Total</span><b id="total">₹0</b></div>
+              <button class="checkout-button" id="checkoutButton" type="button" disabled>Choose pickup time <span>→</span></button>
+              <p class="secure-note">Demo payment options · no payment details collected</p>
+            </div>
+          </aside>
+        </section>
+
+        <section class="order-strip student-orders" id="orders" aria-labelledby="studentOrdersTitle">
+          <div class="student-orders-heading"><div><p class="eyebrow">ORDER TRACKING</p><h2 id="studentOrdersTitle">My orders</h2><p>Check your confirmation and the kitchen's latest status.</p></div><button class="secondary-button" id="refreshOrdersButton" type="button">Refresh status ↻</button></div>
+          <div class="student-orders-list" id="studentOrdersList" aria-live="polite"><div class="student-orders-empty"><span>🛍️</span><b>No orders yet</b><p>Your placed orders and their status will show up here.</p><a href="#menu">Browse the menu →</a></div></div>
+        </section>
+      </main>
+
+      <section class="admin-dashboard" id="adminDashboard" aria-labelledby="adminTitle" hidden>
+        <div class="admin-heading">
+          <div><p class="eyebrow">CANTEEN OPERATIONS</p><h1 id="adminTitle">Admin dashboard</h1><p>Manage today's orders and menu availability.</p></div>
+          <button class="admin-logout" id="adminLogout" type="button">Sign out admin</button>
+        </div>
+        <div class="admin-stats">
+          <article><span>Orders today</span><strong id="adminOrderCount">0</strong><small>All order statuses</small></article>
+          <article><span>Sales today</span><strong id="adminRevenue">₹0</strong><small>Order totals, demo only</small></article>
+          <article><span>Available dishes</span><strong id="adminAvailableCount">0</strong><small>Visible to students</small></article>
+        </div>
+        <div class="admin-columns">
+          <section class="admin-card admin-orders">
+            <div class="admin-card-heading"><div><p class="eyebrow">LIVE QUEUE</p><h2>Recent orders</h2></div><span class="admin-live"><i></i> Shared · refreshes every 5 sec</span></div>
+            <div class="admin-table-wrap">
+              <table>
+                <thead><tr><th>Order</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th></tr></thead>
+                <tbody id="adminOrderRows"></tbody>
+              </table>
+              <div class="admin-empty" id="adminOrdersEmpty">No orders yet. Student orders will appear here.</div>
+            </div>
+          </section>
+          <section class="admin-card admin-menu">
+            <div class="admin-card-heading"><div><p class="eyebrow">MENU CONTROL</p><h2>Dish availability</h2></div></div>
+            <p class="admin-help">Turn a dish off to hide it from the student menu.</p>
+            <div class="admin-menu-list" id="adminMenuItems"></div>
+          </section>
+          <section class="admin-card admin-students">
+            <div class="admin-card-heading"><div><p class="eyebrow">ACCOUNT SUPPORT</p><h2>Student accounts</h2></div></div>
+            <p class="admin-help">Set a temporary password when a student needs help signing in.</p>
+            <div class="student-account-list" id="studentAccountList"></div>
+            <form class="student-reset-form" id="studentPasswordResetForm" hidden>
+              <p>Reset password for <b id="resetStudentEmail"></b></p>
+              <label for="temporaryStudentPassword">Temporary password (8+ characters)</label>
+              <input id="temporaryStudentPassword" type="password" minlength="8" autocomplete="new-password" required />
+              <div><button type="button" class="student-reset-cancel" id="cancelStudentReset">Cancel</button><button type="submit" class="student-reset-submit">Set temporary password</button></div>
+            </form>
+          </section>
+        </div>
+        <p class="admin-disclaimer">Admin access is verified by the local server. Orders are shared with students while the server is running; they are cleared when the server restarts.</p>
+      </section>
+
+      <footer><span>© 2026 CampusCrave</span><span>Built for brighter campus days.</span><span><a href="#top">Back to top ↑</a></span></footer>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="modal-close" id="closeModal" type="button" aria-label="Close">×</button>
+        <div class="modal-icon" id="modalIcon">✓</div><p class="eyebrow" id="modalEyebrow">ORDER CONFIRMED</p><h2 id="modalTitle">Your meal is on its way</h2><p id="modalText">The kitchen has received your order.</p>
+        <div class="pickup-options" id="pickupOptions"><button class="pickup-option selected" data-time="12:25 PM" type="button"><b>12:25 PM</b><small>Earliest pickup</small></button><button class="pickup-option" data-time="12:35 PM" type="button"><b>12:35 PM</b><small>Less busy</small></button><button class="pickup-option" data-time="12:45 PM" type="button"><b>12:45 PM</b><small>Relaxed</small></button></div>
+        <fieldset class="payment-methods" id="paymentMethods">
+          <legend>Choose payment method</legend>
+          <label class="payment-choice selected"><input type="radio" name="paymentMethod" value="UPI" checked /><span class="payment-symbol">↗</span><span><b>UPI</b><small>Demo checkout</small></span></label>
+          <label class="payment-choice"><input type="radio" name="paymentMethod" value="Card" /><span class="payment-symbol">▣</span><span><b>Card</b><small>Demo checkout</small></span></label>
+          <label class="payment-choice"><input type="radio" name="paymentMethod" value="Cash at pickup" /><span class="payment-symbol">₹</span><span><b>Cash</b><small>Pay at pickup</small></span></label>
+        </fieldset>
+        <p class="payment-disclaimer" id="paymentDisclaimer">Demo only — no UPI or card payment will be processed.</p>
+        <button class="primary-button modal-action" id="modalAction" type="button">Place order <span>→</span></button>
+      </section>
+    </div>
+    <div class="profile-backdrop" id="profileBackdrop" hidden>
+      <section class="profile-modal" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+        <button class="modal-close" id="closeProfile" type="button" aria-label="Close profile">×</button>
+        <div class="profile-top">
+          <div class="large-avatar"><span id="largeAvatar">AS</span><img id="profileImage" alt="Your profile photo" hidden /></div>
+          <div><p class="eyebrow">COLLEGE ACCOUNT</p><h2 id="profileTitle">My profile</h2><p class="profile-subtitle">Keep your canteen details up to date.</p></div>
+        </div>
+        <div class="profile-view" id="profileView">
+          <div class="profile-info"><span>Full name</span><b data-profile="name">Alex Student</b></div>
+          <div class="profile-info"><span>College email</span><b data-profile="email">student@college.edu</b></div>
+          <div class="profile-info"><span>Department</span><b data-profile="department">Computer Science</b></div>
+          <div class="profile-info"><span>Student ID</span><b data-profile="studentId">STU-2026-1042</b></div>
+          <div class="profile-info"><span>Phone number</span><b data-profile="phone">Not added</b></div>
+        </div>
+        <form class="profile-form" id="profileForm" hidden>
+          <label class="photo-upload" for="profilePhoto"><span>◉</span><span><b>Profile photo</b><small>Choose a JPG, PNG, or WebP image (max. 2 MB)</small></span><em>Choose photo</em></label>
+          <input id="profilePhoto" type="file" accept="image/png,image/jpeg,image/webp" hidden />
+          <label>Full name<input id="profileName" required maxlength="50" /></label>
+          <label>College email<input id="profileEmail" type="email" required /></label>
+          <label>Department<input id="profileDepartment" maxlength="50" /></label>
+          <label>Student ID<input id="profileStudentId" maxlength="30" /></label>
+          <label>Phone number<input id="profilePhone" type="tel" maxlength="20" placeholder="Add a phone number" /></label>
+          <p class="form-error" id="profileError" role="alert"></p>
+        </form>
+        <div class="profile-actions" id="profileActions"><button class="logout-button" id="logoutButton" type="button">Log out</button><span class="profile-action-spacer"></span><button class="profile-cancel" id="cancelProfile" type="button" hidden>Cancel</button><button class="primary-button" id="editProfile" type="button">Edit profile <span>→</span></button><button class="primary-button" id="saveProfile" type="submit" form="profileForm" hidden>Save changes <span>→</span></button></div>
+      </section>
+    </div>
+    <div class="admin-auth-backdrop" id="adminAuthBackdrop" hidden>
+      <section class="admin-auth-modal" role="dialog" aria-modal="true" aria-labelledby="adminAuthTitle">
+        <button class="modal-close" id="closeAdminAuth" type="button" aria-label="Close admin sign in">×</button>
+        <div class="modal-icon">⌑</div>
+        <p class="eyebrow">CANTEEN ADMINISTRATION</p>
+        <h2 id="adminAuthTitle">Admin sign in</h2>
+        <p>Enter the administrator password to open canteen management.</p>
+        <form id="adminLoginForm">
+          <label for="adminPassword">Admin password</label>
+          <input id="adminPassword" name="password" type="password" autocomplete="current-password" required />
+          <p class="form-error" id="adminLoginError" role="alert"></p>
+          <button class="primary-button admin-auth-submit" type="submit">Sign in securely <span>→</span></button>
+        </form>
+        <small class="admin-auth-note">Your password is checked by the local server and is not saved in this page.</small>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
