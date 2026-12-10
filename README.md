@@ -1,20 +1,52 @@
 # CampusCrave — Smart College Canteen Ordering System
 
-CampusCrave is a college canteen ordering demo. Students can browse the menu, place pickup orders, and check order status. Staff can update the kitchen queue, while administrators manage menu availability and student accounts.
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Visit%20App-brightgreen?style=for-the-badge)](https://smart-college-canteen-ordering-syst.vercel.app)
 
-The project includes a browser-based app backed by a local Node.js server and a separate Java command-line canteen program.
+**Live Demo:** [https://smart-college-canteen-ordering-syst.vercel.app](https://smart-college-canteen-ordering-syst.vercel.app)
 
-## Features
+---
 
-- Student account creation and sign-in, menu search and categories, cart, coupon, pickup time, and order tracking.
-- Staff sign-in and order-status management.
-- Admin dashboard for order monitoring, menu availability, and student password resets.
-- Demo checkout only; no payment details are collected and no payments are processed.
-- Java console version with a sample menu, shopping cart, `CAMPUS10` discount, and receipt.
+## Overview
 
-## Run the web app
+**CampusCrave** is a full-stack college canteen ordering system demo designed to streamline campus food pickup. Students can browse the menu, customize orders, apply promo codes, and track order progress in real time. Kitchen staff can manage the live order queue, while administrators oversee menu availability, order monitoring, and student account support.
 
-Requires Node.js 18 or newer. In Windows PowerShell, open this project folder, configure separate admin and staff credentials, and start the server:
+The repository includes both a **browser-based web application** backed by a Node.js server and a standalone **Java command-line (CLI) canteen program**.
+
+---
+
+## Live Demo
+
+- **Web App (Vercel):** [https://smart-college-canteen-ordering-syst.vercel.app](https://smart-college-canteen-ordering-syst.vercel.app)
+
+> **Note:** Checkout is simulated for demonstration purposes only—no payment details are collected and no real transactions are processed.
+
+---
+
+## Tech Stack
+
+- **Frontend:** HTML5, CSS3 (`styles.css`, `admin.css`), Vanilla JavaScript (`app.js`)
+- **Backend:** Node.js (18+), custom HTTP server (`server.js`)
+- **Security & Auth:** `HttpOnly` & `SameSite` cookie sessions (8-hour expiry), rate-limited sign-in attempts, salted `scrypt` password hashing
+- **CLI Application:** Java (`SmartCanteen.java` / JDK)
+- **Deployment:** Vercel (Live Demo) & Render (`render.yaml` Blueprint)
+
+---
+
+## Key Features
+
+- **Student Portal:** Account registration and sign-in, menu search and category filtering, shopping cart, coupon support, pickup time scheduling, and live order status tracking.
+- **Staff Kitchen Queue:** Dedicated staff sign-in to view incoming orders and update preparation/pickup statuses.
+- **Admin Dashboard:** Centralized order monitoring, menu item availability toggles, and student password resets.
+- **Simulated Checkout:** Safe demo checkout flow with no payment collection or processing.
+- **Java Console Version:** Standalone CLI app featuring a sample menu, shopping cart, `CAMPUS10` discount code, and formatted receipt output.
+
+---
+
+## Local Setup
+
+### 1. Web Application (Node.js 18+)
+
+In **Windows PowerShell**, open the project folder, configure separate admin and staff credentials, and start the server:
 
 ```powershell
 $securePassword = Read-Host "Admin password (8+ characters)" -AsSecureString
@@ -31,24 +63,27 @@ try {
   [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($passwordPointer)
   [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($staffPasswordPointer)
   Remove-Item Env:CANTEEN_ADMIN_PASSWORD -ErrorAction SilentlyContinue
-  Remove-Item Env:CANTEEN_STAFF_USERNAME, Env:CANTEEN_STAFF_PASSWORD -ErrorAction SilentlyContinue
+  Remove-Item Env:CANTEEN_STAFF_USERNAME -ErrorAction SilentlyContinue
+  Remove-Item Env:CANTEEN_STAFF_PASSWORD -ErrorAction SilentlyContinue
   Remove-Variable securePassword, passwordPointer, staffUsername, secureStaffPassword, staffPasswordPointer -ErrorAction SilentlyContinue
 }
 ```
 
-Open <http://127.0.0.1:3000>. Do not open `index.html` directly with `file://`; admin sign-in and order management require the server. In VS Code, you can instead select **Start Canteen Server** in Run and Debug, enter separate admin and staff credentials when prompted, then select **Open Local Canteen**. Keep the server running while using the app.
+Once running, open <http://127.0.0.1:3000> in your browser. Keep the server running while using the app.
 
-The server listens on the local computer by default. Staff and admin sessions use HttpOnly, SameSite cookies, expire after eight hours, and failed sign-in attempts are rate limited.
+> **Important:** Do not open `index.html` directly via `file://`; admin sign-in and order management require the Node.js server.
 
-## Deploy the web app to Render
+#### VS Code Alternative
 
-The `render.yaml` Blueprint configures a free Node web service and generates separate admin and staff passwords. Push the project to GitHub, then in Render choose **New → Blueprint**, select the repository, and apply the Blueprint. The admin username is `admin`, and the staff username is `staff`. After deployment, open the service's **Environment** page and securely save the generated `CANTEEN_ADMIN_PASSWORD` and `CANTEEN_STAFF_PASSWORD`. For local VS Code runs, the launch configuration prompts for the admin password, staff username, and staff password. Passwords are not stored in the README or source code; never publish their values. Share the service's `onrender.com` URL.
+1. Open **Run and Debug** in VS Code and select **Start Canteen Server**.
+2. Enter separate admin and staff credentials when prompted.
+3. Select **Open Local Canteen** to launch the app.
 
-The free service may take a little time to wake after inactivity. This app is still a demo: orders and sessions are held in memory, and student accounts are stored on local disk, so they are not durable across service restarts or redeployments. Do not use it for real canteen operations without adding persistent database storage.
+The server listens on the local machine by default. Staff and admin sessions use `HttpOnly`, `SameSite` cookies that expire after eight hours, and failed sign-in attempts are rate-limited.
 
-## Run the Java console version
+### 2. Java Console Version (JDK)
 
-Requires a JDK. From PowerShell in the project folder:
+Requires a Java Development Kit (JDK). From PowerShell in the project folder:
 
 ```powershell
 $javaOutput = Join-Path $env:TEMP "smart-canteen-java"
@@ -57,6 +92,30 @@ javac -encoding UTF-8 -d $javaOutput ".\java class\SmartCanteen.java"
 java -cp $javaOutput SmartCanteen
 ```
 
-## Demo limitations
+---
 
-This is a local demo, not a production deployment. It does not provide HTTPS, a shared database, durable order/menu data, email verification, or production-grade account management. Student passwords are stored as salted scrypt hashes in the ignored local `data/student-accounts.json` file. College email addresses are not verified; without an email provider, students who forget their password must contact an admin, who can set a temporary password to share directly. Orders and kitchen status are shared only while the server is running and are cleared when it restarts.
+## Deployment
+
+### Vercel (Live Demo)
+
+The frontend demo is deployed on Vercel at [https://smart-college-canteen-ordering-syst.vercel.app](https://smart-college-canteen-ordering-syst.vercel.app).
+
+### Render (`render.yaml` Blueprint)
+
+The included `render.yaml` Blueprint configures a free Node.js web service and automatically generates separate admin and staff passwords:
+
+1. Push the repository to GitHub.
+2. In Render, choose **New -> Blueprint**, select the repository, and apply the Blueprint.
+3. Use the default usernames `admin` and `staff`.
+4. After deployment, open the service's **Environment** page in Render and securely save the generated `CANTEEN_ADMIN_PASSWORD` and `CANTEEN_STAFF_PASSWORD`. (Passwords are never stored in the README or source code—do not publish their values.)
+5. Share your service's `onrender.com` URL.
+
+> **Note:** Render's free tier may take a short time to wake up after periods of inactivity.
+
+---
+
+## Demo Limitations
+
+- **Not for Production Use:** This project is a demonstration app and does not provide local HTTPS, a shared database, durable order/menu persistence, email verification, or production-grade account management.
+- **Ephemeral State:** Orders, sessions, and kitchen queue statuses are held in memory and are cleared when the server restarts or redeploys. Student accounts are stored on local disk (`data/student-accounts.json`, which is gitignored) and are not durable across service restarts or redeployments.
+- **Password Recovery:** Student passwords are stored as salted `scrypt` hashes, and college email addresses are not verified. Without an email provider, students who forget their password must contact an admin to receive a temporary password.
