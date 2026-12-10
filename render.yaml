@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: campuscrave-canteen
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: HOST
+        value: 0.0.0.0
+      - key: NODE_ENV
+        value: production
+      - key: CANTEEN_ADMIN_PASSWORD
+        generateValue: true
+      - key: CANTEEN_STAFF_USERNAME
+        value: staff
+      - key: CANTEEN_STAFF_PASSWORD
+        generateValue: true

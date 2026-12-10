@@ -5,8 +5,9 @@ const fs = require("node:fs");
 const http = require("node:http");
 const path = require("node:path");
 
-const HOST = "127.0.0.1";
+const HOST = process.env.HOST || "127.0.0.1";
 const PORT = Number(process.env.PORT || 3000);
+const SECURE_COOKIE = process.env.NODE_ENV === "production" ? "; Secure" : "";
 const SESSION_COOKIE = "canteen_admin_session";
 const STAFF_SESSION_COOKIE = "canteen_staff_session";
 const STUDENT_SESSION_COOKIE = "canteen_student_session";
@@ -85,7 +86,11 @@ function createStudentSession(email) {
 }
 
 function studentSessionCookie(token) {
-  return `${STUDENT_SESSION_COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${STUDENT_SESSION_TTL_MS / 1000}`;
+  return sessionCookie(STUDENT_SESSION_COOKIE, token, STUDENT_SESSION_TTL_MS / 1000);
+}
+
+function sessionCookie(name, token, maxAge) {
+  return `${name}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${maxAge}${SECURE_COOKIE}`;
 }
 
 function sendJson(response, statusCode, payload, extraHeaders = {}) {
@@ -145,8 +150,12 @@ function requestHasSameOrigin(request) {
   if (!origin || !request.headers.host) return false;
   try {
     const parsedOrigin = new URL(origin);
-    return parsedOrigin.host === request.headers.host &&
-      (parsedOrigin.hostname === "127.0.0.1" || parsedOrigin.hostname === "localhost");
+    const forwardedProtocol = request.headers["x-forwarded-proto"];
+    const protocol = typeof forwardedProtocol === "string"
+      ? forwardedProtocol.split(",")[0].trim()
+      : "http";
+    return parsedOrigin.host.toLowerCase() === request.headers.host.toLowerCase() &&
+      parsedOrigin.protocol === `${protocol}:`;
   } catch {
     return false;
   }
@@ -241,7 +250,7 @@ async function handleApi(request, response, pathname) {
       const token = crypto.randomBytes(32).toString("hex");
       staffSessions.set(token, Date.now() + SESSION_TTL_MS);
       sendJson(response, 200, { authenticated: true }, {
-        "Set-Cookie": `${STAFF_SESSION_COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_TTL_MS / 1000}`
+        "Set-Cookie": sessionCookie(STAFF_SESSION_COOKIE, token, SESSION_TTL_MS / 1000)
       });
       return;
     }
@@ -258,7 +267,7 @@ async function handleApi(request, response, pathname) {
     const token = getStaffSession(request);
     if (token) staffSessions.delete(token);
     sendJson(response, 200, { authenticated: false }, {
-      "Set-Cookie": `${STAFF_SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`
+      "Set-Cookie": sessionCookie(STAFF_SESSION_COOKIE, "", 0)
     });
     return;
   }
@@ -350,7 +359,7 @@ async function handleApi(request, response, pathname) {
     const token = getStudentSession(request);
     if (token) studentSessions.delete(token);
     sendJson(response, 200, { ready: false }, {
-      "Set-Cookie": `${STUDENT_SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`
+      "Set-Cookie": sessionCookie(STUDENT_SESSION_COOKIE, "", 0)
     });
     return;
   }
@@ -537,7 +546,7 @@ async function handleApi(request, response, pathname) {
     const token = crypto.randomBytes(32).toString("hex");
     sessions.set(token, Date.now() + SESSION_TTL_MS);
     sendJson(response, 200, { authenticated: true }, {
-      "Set-Cookie": `${SESSION_COOKIE}=${token}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${SESSION_TTL_MS / 1000}`
+      "Set-Cookie": sessionCookie(SESSION_COOKIE, token, SESSION_TTL_MS / 1000)
     });
     return;
   }
@@ -546,7 +555,7 @@ async function handleApi(request, response, pathname) {
     const token = getSession(request);
     if (token) sessions.delete(token);
     sendJson(response, 200, { authenticated: false }, {
-      "Set-Cookie": `${SESSION_COOKIE}=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0`
+      "Set-Cookie": sessionCookie(SESSION_COOKIE, "", 0)
     });
     return;
   }

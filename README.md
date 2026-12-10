@@ -38,7 +38,13 @@ try {
 
 Open <http://127.0.0.1:3000>. Do not open `index.html` directly with `file://`; admin sign-in and order management require the server. In VS Code, you can instead select **Start Canteen Server** in Run and Debug, enter separate admin and staff credentials when prompted, then select **Open Local Canteen**. Keep the server running while using the app.
 
-The server listens on the local computer only. Staff and admin sessions use HttpOnly, SameSite cookies, expire after eight hours, and failed sign-in attempts are rate limited. The 8-character password minimum is for this local demo; use longer, unique passwords if other people can access the computer.
+The server listens on the local computer by default. Staff and admin sessions use HttpOnly, SameSite cookies, expire after eight hours, and failed sign-in attempts are rate limited.
+
+## Deploy the web app to Render
+
+The `render.yaml` Blueprint configures a free Node web service and generates separate admin and staff passwords. Push the project to GitHub, then in Render choose **New → Blueprint**, select the repository, and apply the Blueprint. After deployment, open the service's **Environment** page and securely save the generated `CANTEEN_ADMIN_PASSWORD` and `CANTEEN_STAFF_PASSWORD`; the staff username is `staff`. Share the service's `onrender.com` URL.
+
+The free service may take a little time to wake after inactivity. This app is still a demo: orders and sessions are held in memory, and student accounts are stored on local disk, so they are not durable across service restarts or redeployments. Do not use it for real canteen operations without adding persistent database storage.
 
 ## Run the Java console version
 
