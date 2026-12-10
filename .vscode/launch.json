@@ -1,0 +1,31 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Start Canteen Server",
+            "program": "${workspaceFolder}\\server.js",
+            "runtimeExecutable": "C:\\Program Files\\nodejs\\node.exe",
+            "env": {
+                "CANTEEN_ADMIN_PASSWORD": "Admin@123",
+                "CANTEEN_STAFF_USERNAME": "staff",
+                "CANTEEN_STAFF_PASSWORD": "Staff@123"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "type": "java",
+            "name": "SmartCanteen",
+            "request": "launch",
+            "mainClass": "SmartCanteen",
+            "projectName": "Smart College Canteen ordering System_936af22d"
+        },
+        {
+            "type": "editor-browser",
+            "request": "launch",
+            "name": "Open Local Canteen",
+            "url": "http://127.0.0.1:3000"
+        }
+    ]
+}
