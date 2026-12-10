@@ -42,7 +42,7 @@ The server listens on the local computer by default. Staff and admin sessions us
 
 ## Deploy the web app to Render
 
-The `render.yaml` Blueprint configures a free Node web service and generates separate admin and staff passwords. Push the project to GitHub, then in Render choose **New → Blueprint**, select the repository, and apply the Blueprint. After deployment, open the service's **Environment** page and securely save the generated `CANTEEN_ADMIN_PASSWORD` and `CANTEEN_STAFF_PASSWORD`; the staff username is `staff`. Share the service's `onrender.com` URL.
+The `render.yaml` Blueprint configures a free Node web service and generates separate admin and staff passwords. Push the project to GitHub, then in Render choose **New → Blueprint**, select the repository, and apply the Blueprint. The admin username is `admin`, and the staff username is `staff`. After deployment, open the service's **Environment** page and securely save the generated `CANTEEN_ADMIN_PASSWORD` and `CANTEEN_STAFF_PASSWORD`. For local VS Code runs, the launch configuration prompts for the admin password, staff username, and staff password. Passwords are not stored in the README or source code; never publish their values. Share the service's `onrender.com` URL.
 
 The free service may take a little time to wake after inactivity. This app is still a demo: orders and sessions are held in memory, and student accounts are stored on local disk, so they are not durable across service restarts or redeployments. Do not use it for real canteen operations without adding persistent database storage.
 
